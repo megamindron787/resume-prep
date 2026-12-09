@@ -41,3 +41,14 @@ button{
     margin: 100px auto;
 }
 
+#register-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#message{
+    font-size: large;
+    color: white;
+}
+
