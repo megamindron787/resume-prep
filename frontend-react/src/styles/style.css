@@ -1,0 +1,54 @@
+
+body{
+    background-color: #989595;
+    font-family: Arial, sans-serif;
+}
+
+button{
+    background-color: #fff9f9;
+    color: rgb(13, 13, 13);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.login-container{
+    border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 700px;
+    height: 400px;
+    background-color: #413f3f;
+    gap: 20px;  
+    border-radius: 10px;
+    margin: 100px auto;
+}
+
+.register-container{
+    border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 700px;
+    height: 400px;
+    background-color: #413f3f;
+    gap: 20px;  
+    border-radius: 10px;
+    margin: 100px auto;
+}
+
+#register-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#message{
+    font-size: large;
+    color: white;
+}
+
