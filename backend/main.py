@@ -1,30 +1,20 @@
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from backend.database import init_db
 from pydantic import BaseModel, Field
 import sqlite3
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI()
 
 init_db()
-
-app.mount("/static", StaticFiles(directory="frontend"), name="static")
 
 class registerUser(BaseModel):
     username: str = Field(min_length = 3, max_length = 30)
     password: str = Field(min_length = 3, max_length = 30)
 
-@app.get("/")
-async def loginUser():
-    return FileResponse("./frontend/login.html")
-
-@app.get("/upload")
-async def home():
-    return FileResponse("./frontend/register.html")
-
-@app.get("/register")
-async def register():
-    return FileResponse("./frontend/register.html")
+origins = [
+    "https://localhost:5173"
+]
 
 @app.post("/api/v1/register")
 def register_user(user : registerUser):
