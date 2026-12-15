@@ -16,6 +16,15 @@ origins = [
     "https://localhost:5173"
 ]
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=true,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 @app.post("/api/v1/register")
 def register_user(user : registerUser):
     conn = sqlite3.connect("user_data.db")

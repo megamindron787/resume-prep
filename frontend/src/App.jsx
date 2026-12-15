@@ -2,6 +2,7 @@ import React from 'react'
 import './App.css';
 import Register from "./pages/Register";
 import Login from "./pages/Login";  
+import Upload from "./pages/Upload";
 
 import {createBrowserRouter, RouterProvider} from "react-router-dom";
 
@@ -14,6 +15,10 @@ const router = createBrowserRouter([
     {
         path: "/login",
         element: <Login/>
+    },
+    {
+        path: "/upload",
+        element: <Upload/>
     }
 ]);
 
