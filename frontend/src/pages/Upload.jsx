@@ -23,7 +23,7 @@
         }
 
         let message = "no file selected";
-        if(file){
+        if(file){ 
             message = `${file.name} is selected`;
         }
 
@@ -45,7 +45,7 @@
         <p>{message}</p>
         {dropdown}
         <p>Job Chosen : {job}</p>
-        <button enabled={file && job}>Analyse Resume</button>
+        <button disabled={!file || !job}>Analyse Resume</button>
         </div>
     )
     }
