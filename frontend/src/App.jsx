@@ -7,7 +7,10 @@ import Upload from "./pages/Upload";
 import {createBrowserRouter, RouterProvider} from "react-router-dom";
 
 const router = createBrowserRouter([
-    {path: "/"},
+    {   path: "/",
+        element: <Login/>
+
+    },
     {
         path: "/register",
         element: <Register/>

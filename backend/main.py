@@ -42,8 +42,8 @@ def register_user(user: registerUser):
     existing_user = curr.fetchone()
 
     if existing_user :
-        raise HTTPException(status_code=409,detail="username already exists")
         conn.close()
+        raise HTTPException(status_code=409,detail="username already exists")
     
     else:
         hashed_password = password_hash.hash(user.password)
@@ -73,6 +73,7 @@ def login_user(user: loginUser):
         raise HTTPException(status_code=401,detail="invalid password")
 
     else:
+        conn.close()
         return{"message":"login succesfull","username":user.username}
 
 
