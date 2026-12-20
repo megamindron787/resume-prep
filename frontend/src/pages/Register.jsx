@@ -26,7 +26,7 @@ const Register = () => {
   }
 
 
-  async function handleSubmit(e){
+  async function handleRegister(e){
     e.preventDefault();
 
     if(password !=confirmPassword){
@@ -59,8 +59,8 @@ const Register = () => {
         setMessage(data.detail);
       }
     }
-    catch(error){
-      setMessage("some error occured");
+    catch(error){ 
+      setMessage("unable to connect to server, please ensure backend server is running");
     }
   }
 
@@ -70,9 +70,9 @@ const Register = () => {
         <h1>Register Page</h1>
         <p><Link to="/login" style={{ color: 'white' }}>already have an account? click here to login</Link></p>
         <form id="register-form" onSubmit={handleSubmit}>
-            <input type="text" id="username" placeholder="enter your username " required value={username} onChange={usernameChange}/>
-            <input type="password" id="password" placeholder="enter your password " required value={password} onChange={passwordChange}/>
-            <input type="password" id="confirm-password" placeholder="confirm your password " required value={confirmPassword} onChange={confirmPasswordChange}/>
+            <input type="text" id="username" placeholder="enter your username " required  onChange={usernameChange}/>
+            <input type="password" id="password" placeholder="enter your password " required  onChange={passwordChange}/>
+            <input type="password" id="confirm-password" placeholder="confirm your password " required  onChange={confirmPasswordChange}/>
             <button type="submit" id="register-button">Register</button>
         </form>
         <p id="registerMessage" style={{color: 'white'}}>{message}</p>
