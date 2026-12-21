@@ -5,6 +5,8 @@
     const Upload = () => {
         const [file,setFile] = useState(null);
         const [job,setJob] = useState("");
+        const [resumeText,setResumeText] = useState("");
+        const [uploadMessage,setUploadMessage] = useState("");
 
         function FileChange(e){
             const picked = e.target.files[0];
@@ -38,6 +40,38 @@
                 </select>
             );
         }
+
+        async function handleUpload(){
+            setUploadMessage("Reading resume...");
+
+            const url = "http://localhost:8000/api/v1/resume/upload";
+
+            const formData = new FormData();
+            formData.append("file",file);
+
+            try{
+                const response = await fetch(url,{
+                    method:"POST",
+                    body:formData
+                })  
+
+                const data = await response.json();
+
+                if(response.ok){
+                    setResumeText(data.text)
+                }
+                else{
+                    setUploadMessage("something went wrong");
+                }
+            }
+            catch(error){
+                setUploadMessage("please ensure backend server is running");
+            }
+        }
+        let textBox = null;
+        if(resumeText){
+            textBox = <pre className='resume-text'>{resumeText}</pre>
+        }
     return (
         <div className='upload-container'>
         <h1>Upload Your Resume</h1>
@@ -45,7 +79,9 @@
         <p>{message}</p>
         {dropdown}
         <p>Job Chosen : {job}</p>
-        <button disabled={!file || !job}>Analyse Resume</button>
+        <button disabled={!file || !job} onClick={handleUpload}>Analyse Resume</button>
+        <p>{uploadMessage}</p>
+        {textBox}
         </div>
     )
     }

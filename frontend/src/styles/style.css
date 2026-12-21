@@ -65,3 +65,13 @@ button{
     flex-direction: column;
     min-height: 100vh;
 }
+
+.resume-text{
+    background-color: white;
+    color: black;
+    width: 700px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    white-space: pre-wrap;
+}

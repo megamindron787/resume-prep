@@ -1,4 +1,5 @@
-from fastapi import FastAPI,HTTPException
+from fastapi import FastAPI,HTTPException, UploadFile
+import pdfplumber
 from backend.database import init_db
 from pydantic import BaseModel, Field
 import sqlite3
@@ -52,8 +53,6 @@ def register_user(user: registerUser):
         conn.commit()
         conn.close()
 
-        return {"message" : f"{user.username} registered succesfully"}
-
 @app.post("/api/v1/login")
 def login_user(user: loginUser):
     conn = sqlite3.connect("backend/user_data.db")
@@ -75,6 +74,22 @@ def login_user(user: loginUser):
     else:
         conn.close()
         return{"message":"login succesfull","username":user.username}
+
+@app.post("/api/v1/resume/upload")
+def upload_resume(file : UploadFile):
+    all_text = ""
+
+    if file.content_type != "application/pdf":
+        raise HTTPException(status_code=400,detail="Invalid file type. only PDF is allows")
+
+    with pdfplumber.open(file.file) as pdf:
+        for page in pdf.pages:
+            all_text = all_text + page.extract_text()
+
+    if all_text.strip() == "":
+        raise HTTPException(status_code=400,detail="No text found in the PDF file")
+
+    return {"text": all_text}
 
 
 
