@@ -38,9 +38,7 @@ const Register = () => {
       const url = "http://localhost:8000/api/v1/register";
       const response = await fetch(url,{
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify({ username : username, password : password })
       })
 
@@ -69,7 +67,7 @@ const Register = () => {
         
         <h1>Register Page</h1>
         <p><Link to="/login" style={{ color: 'white' }}>already have an account? click here to login</Link></p>
-        <form id="register-form" onSubmit={handleSubmit}>
+        <form id="register-form" onSubmit={handleRegister}>
             <input type="text" id="username" placeholder="enter your username " required  onChange={usernameChange}/>
             <input type="password" id="password" placeholder="enter your password " required  onChange={passwordChange}/>
             <input type="password" id="confirm-password" placeholder="confirm your password " required  onChange={confirmPasswordChange}/>

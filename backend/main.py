@@ -1,4 +1,4 @@
-from fastapi import FastAPI,HTTPException, UploadFile
+from fastapi import FastAPI,HTTPException, UploadFile, Form
 import pdfplumber
 from backend.database import init_db
 from pydantic import BaseModel, Field
@@ -49,6 +49,10 @@ def register_user(user: registerUser):
     else:
         hashed_password = password_hash.hash(user.password)
         curr.execute("INSERT INTO users (username,password) VALUES(?,?)",(user.username,hashed_password))
+
+        return{
+            "message" : f"{user.username}, registered successfully!"
+        }
 
         conn.commit()
         conn.close()

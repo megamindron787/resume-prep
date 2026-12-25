@@ -48,6 +48,7 @@
 
             const formData = new FormData();
             formData.append("file",file);
+            formData.append("job", job);
 
             try{
                 const response = await fetch(url,{
@@ -70,6 +71,7 @@
         }
         let textBox = null;
         if(resumeText){
+            setUploadMessage("")
             textBox = <pre className='resume-text'>{resumeText}</pre>
         }
     return (
